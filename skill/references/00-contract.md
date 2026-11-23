@@ -50,7 +50,7 @@ copied verbatim to `work/case.json`. Files are classified **by content**:
 
 | Path | Written by | Shape (contract) |
 |---|---|---|
-| `work/source_inventory.json` | `ingest.py` | `{root, scanned_at, files[{rel, abs, bytes, sha256, class, pages, text_chars, extractable, reason}]}` |
+| `work/source_inventory.json` | `ingest.py` | `{root, files[{rel, abs, bytes, sha256, class, pages, text_chars, extractable, reason}]}` — deliberately **no** wall-clock field, because gate J compares this file byte-for-byte across runs (CONTRACT §4.1 r9) |
 | `work/case.json` | `ingest.py` | verbatim copy of the case's `case.json` |
 | `work/paper.json` | `ingest.py` | `{source_rel, page_count, language, text, page_texts[], pages[{page,text_span}], sections[], paragraphs[], figures[], tables[], equations[]}` |
 | `work/constraints.json` | `ingest.py` | `{case_id, audience, duration_min, slide_count_max, slide_count_min, language, template_rel, starting_deck_rel, output_contract, raw_hints[], unknowns[]}` |

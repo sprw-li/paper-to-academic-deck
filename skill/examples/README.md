@@ -72,8 +72,19 @@ cp examples/synthetic-001/input/case.json  $scratch/input/
 cp examples/synthetic-001/input/task.md    $scratch/input/
 mkdir -p $scratch/work
 cp examples/synthetic-001/input/content.json $scratch/work/content.json      # <-- the work dir
-python scripts/pptx.py run --input $scratch/input --work $scratch/work --out $scratch/out --dpi 200
+python scripts/pptx.py run --input $scratch/input --work $scratch/work --out $scratch/out --dpi 150
 ```
+
+`--dpi 150` is the value the frozen artefacts in §5 were produced with; using another DPI is
+allowed but the preview pixel dimensions will differ from the table below. The commands are a
+POSIX shell sketch — on PowerShell use `New-Item -ItemType Directory` and `Copy-Item`, and note
+that `make_fixture.py` needs **matplotlib** (see §7).
+
+**The pipeline exits `1`, not `0`, and that is the documented pass.** Acceptance is "no gate
+reports `fail`" (CONTRACT r7): exit `1` means `status: partial` with every non-pass gate named,
+and on this host the only one is gate I, because LibreOffice is absent. Do **not** wrap these
+commands in `set -e` or a stop-on-error harness — `ingest`, `outline`, `validate` and `revalidate`
+each legitimately return `1` while producing correct output.
 
 `run` walks `ingest → outline → notes → deck → render → result → validate → result → revalidate`
 and returns the pipeline status. The final `validate`/`revalidate` pair is authoritative, because

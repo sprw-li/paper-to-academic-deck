@@ -429,6 +429,121 @@ def run_step(name: str, ctx: dict) -> dict:
     return rec
 
 
+def _pptx_slide_texts(path: Path):
+    """Extract the real text of every slide (and its notes) from a .pptx.
+
+    Deliberately reads the OOXML zip directly instead of using python-pptx: this module is
+    itself named `pptx.py`, so `import pptx` here would import *this file* (defect D-1). The
+    zip is the source of truth anyway — it is what PowerPoint will open.
+    """
+    import html
+    import re
+    import zipfile
+
+    slides, notes = {}, {}
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = [n for n in z.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)]
+            names.sort(key=lambda n: int(re.search(r"(\d+)", n.rsplit("/", 1)[-1]).group(1)))
+            for i, n in enumerate(names, 1):
+                xml = z.read(n).decode("utf-8", "replace")
+                runs = re.findall(r"<a:t>(.*?)</a:t>", xml, re.S)
+                slides[i] = html.unescape(" ".join(runs))
+            # notesSlide numbering need not match slide numbering -> follow the relationship
+            for i, n in enumerate(names, 1):
+                rel = "ppt/slides/_rels/" + n.rsplit("/", 1)[-1] + ".rels"
+                if rel not in z.namelist():
+                    continue
+                rx = z.read(rel).decode("utf-8", "replace")
+                m = re.search(r'Target="\.\./notesSlides/(notesSlide\d+\.xml)"', rx)
+                if not m:
+                    continue
+                nx = z.read("ppt/notesSlides/" + m.group(1)).decode("utf-8", "replace")
+                notes[i] = html.unescape(" ".join(re.findall(r"<a:t>(.*?)</a:t>", nx, re.S)))
+    except Exception as exc:  # noqa: BLE001
+        return None, None, f"{type(exc).__name__}: {exc}"
+    return slides, notes, None
+
+
+def audit_delivered_deck(ctx: dict) -> dict:
+    """Gate K — the deck the user actually receives, not the plan that produced it.
+
+    Red-team finding D1/RT-04: gates A-J evaluate `outline.json`; the only thing gate G read
+    from the deck was `slide_layout.name`. A deck whose slides are empty, truncated, or carry
+    numbers the paper never contained therefore scored 9 pass / 0 fail. This audit reads the
+    delivered artefact and applies the same rules to it.
+    """
+    work, out = Path(ctx["work"]), Path(ctx["out"])
+    deck = next(iter(sorted(out.glob("*.pptx"))), None)
+    outline = load_json(work / "outline.json", {}) or {}
+    paper = load_json(work / "paper.json", {}) or {}
+    pages = outline.get("pages") or []
+    result = {"status": "fail", "checks": 0, "problems": [], "notes_pages": 0, "deck": rel_or_none(deck, out)}
+
+    if deck is None:
+        result["problems"].append("no .pptx was produced")
+        return result
+    slides, notes, err = _pptx_slide_texts(deck)
+    if err:
+        result["problems"].append(f"deck unreadable: {err}")
+        return result
+
+    def nw(s):
+        return re.sub(r"\s+", " ", s or "").strip()
+
+    if len(slides) < len(pages):
+        result["problems"].append(f"deck has {len(slides)} slide(s) but the plan has {len(pages)} page(s)")
+
+    evidence_mod = None
+    try:
+        sys.path.insert(0, str(HERE))
+        import evidence as evidence_mod  # noqa: F401
+    except Exception:  # noqa: BLE001
+        evidence_mod = None
+
+    for i, p in enumerate(pages):
+        idx = p.get("index") or (i + 1)
+        body = nw(slides.get(idx, ""))
+        claim = nw(p.get("claim") or "")
+        result["checks"] += 1
+        if not body:
+            result["problems"].append({"page": idx, "what": "delivered slide has no text"})
+            continue
+        # the claim must actually be on the slide (allow the "(cont.)" continuation spelling),
+        # for the list of the page's own slides as well as the exact index
+        cand = [nw(slides[k]) for k in slides if k >= idx]
+        hay = nw(" ".join(cand[:2])) if cand else body
+        if claim and claim not in body and claim.replace(" (cont.)", "") not in hay:
+            result["problems"].append(
+                {"page": idx, "what": "claim missing from the delivered slide", "claim": claim[:80]}
+            )
+        for b in (p.get("bullets") or []):
+            bt = nw(b.get("text") if isinstance(b, dict) else str(b))
+            if bt and bt not in hay:
+                result["problems"].append(
+                    {"page": idx, "what": "bullet missing from the delivered slide", "bullet": bt[:60]}
+                )
+        if notes is not None:
+            result["notes_pages"] += 1 if nw(notes.get(idx, "")) else 0
+            if not nw(notes.get(idx, "")) and p.get("notes"):
+                result["problems"].append({"page": idx, "what": "planned note absent from the deck's notes part"})
+        # and the fidelity rule, applied to what the reader will actually see
+        if evidence_mod is not None and paper:
+            try:
+                chk = evidence_mod.check_fidelity(body, p.get("evidence") or [], paper)
+                for v in (chk.get("violations") or [])[:5]:
+                    result["problems"].append(
+                        {"page": idx, "what": "delivered slide number not traceable to its cited span",
+                         "token": v.get("token"), "why": v.get("why")}
+                    )
+            except Exception as exc:  # noqa: BLE001
+                result["problems"].append({"page": idx, "what": f"fidelity engine error: {exc}"})
+
+    result["slides"] = len(slides)
+    result["status"] = "pass" if not result["problems"] else "fail"
+    return result
+
+
 def gather(ctx: dict) -> dict:
     """Collect everything known after the steps, without inventing anything."""
     work, out = Path(ctx["work"]), Path(ctx["out"])
@@ -508,8 +623,15 @@ def gather(ctx: dict) -> dict:
         sources.append(src)
 
     gates = valid.get("gates") or []
+    # Gate K: read the DELIVERED deck, not the plan (red-team D1/RT-04).
+    delivered = audit_delivered_deck(ctx)
+    if delivered.get("status") == "fail":
+        uncertainty.append(
+            "gate K (delivered deck) failed: "
+            + "; ".join(str(p) for p in (delivered.get("problems") or [])[:5])
+        )
     status = "ok"
-    if any(g.get("status") == "fail" for g in gates):
+    if delivered.get("status") == "fail" or any(g.get("status") == "fail" for g in gates):
         status = "failed"
     elif any(g.get("status") == "warn" for g in gates) or uncertainty:
         status = "partial"
@@ -542,6 +664,7 @@ def gather(ctx: dict) -> dict:
             "audit": {
                 "gates": {g.get("id"): g.get("status") for g in gates},
                 "gate_detail": gates,
+                "gate_K_delivered_deck": delivered,
                 "steps": [{k: s.get(k) for k in ("step", "exit", "skipped")} for s in (ctx.get("steps") or [])],
                 "render": {"method": render.get("method"), "faithful_pptx_render": render.get("faithful_pptx_render")},
                 "notes": notesr or None,

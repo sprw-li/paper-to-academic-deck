@@ -292,6 +292,10 @@ _UNIT_EXTRAS = {
     "genes", "proteins", "peptides", "bases", "pairs", "kbp", "bp", "kb", "mb",
     "gb", "nt", "aa", "mosm", "osmol", "eq", "equiv", "orfu", "fiu", "miu",
     "alu", "lux", "lx", "db", "dbm",
+    # Magnitude words. Without these, "850 million" scans as the bare number 850 with no
+    # unit, so "850 billion" matched the source's "850" digits exactly and the 1000x error
+    # passed gate E with no violation at all (red-team finding RT-02, reproduced by lead).
+    "thousand", "million", "billion", "trillion", "mn", "bn",
 }
 _UNIT_EXTRAS_CI = frozenset(u.lower() for u in _UNIT_EXTRAS)
 _UNIT_STOP = frozenset((
@@ -430,7 +434,17 @@ def numeric_tokens(text):
 
 
 def _unit_key(u):
-    return norm_ws(u).replace("μ", "µ")
+    s = norm_ws(u).replace("μ", "µ")
+    # Singularise a plain English plural so a page's "1.8 day" matches a source's "1.8 days".
+    # Without this, the value+unit guard in check_fidelity turns a legitimate plural into a
+    # violation (caught by selftest's clean_all_pass case). The rule is symmetric and never
+    # touches abbreviations such as "s" (seconds), "ss", or units ending in "s" that are
+    # themselves the canonical form ("kbp", "osmol").
+    if len(s) > 3 and s.endswith("s") and not s.endswith("ss"):
+        base = s[:-1]
+        if base and base.lower() not in _UNIT_STOP:
+            s = base
+    return s
 
 
 def _same_value(a, b):
@@ -907,6 +921,8 @@ def check_fidelity(page_text_value, evidence_list, paper):
         for h in _scan(s):
             allowed_set.add(norm_ws(h.raw))
     allowed_sub = norm_ws("\n".join(list(spans) + list(quotes)))
+    # Scanned source tokens, used by the guarded substring acceptance below.
+    allowed_tokens = list(_scan(allowed_sub))
 
     strip_labels = [res_label for res_label in _resolved_labels(evs, paper, idx)]
     scan_text = _strip_locators(page_text_value, evs, strip_labels)
@@ -934,9 +950,24 @@ def check_fidelity(page_text_value, evidence_list, paper):
             continue
         stats["tokens_checked"] += 1
         rawn = norm_ws(h.raw)
-        if rawn and (rawn in allowed_set or (len(rawn) >= 4 and rawn in allowed_sub)):
+        if rawn and rawn in allowed_set:
             stats["tokens_ok"] += 1
             continue
+        if rawn and len(rawn) >= 4 and rawn in allowed_sub:
+            # A bare character-substring match is NOT sufficient evidence. This branch used to
+            # accept any >=4-character page token contained in the cited text, which let a WRONG
+            # number pass: "2,500 cells" against source "12,500 cells", "0.823" against "0.8234",
+            # "1,000 reads" against "51,000 reads" all reported ok=True with zero violations, so
+            # gate E's promise ("a page must not display a number it cannot cite") was defeated.
+            # (Red-team finding RT-01; independently reproduced by the lead.)
+            # The substring form is kept only for genuine layout artefacts (a line break inside a
+            # source token), and must additionally agree on numeric VALUE and unit.
+            if any(
+                _unit_key(s2.unit) == _unit_key(h.unit) and _values_equal(s2.value, h.value)
+                for s2 in allowed_tokens
+            ):
+                stats["tokens_ok"] += 1
+                continue
         found = _find_value_in_spans(h, spans)
         if found is not None:
             i, src = found
@@ -957,6 +988,19 @@ def check_fidelity(page_text_value, evidence_list, paper):
 
 def _measurement_text(page):
     return page_text(page)
+
+
+def _values_equal(a, b, rel=1e-9):
+    """Numeric equality for the value/unit fidelity comparison.
+
+    Deliberately exact to a relative tolerance: a *different* value is a violation even when
+    the page's token is a character substring of the source's token.
+    """
+    try:
+        fa, fb = float(a), float(b)
+    except (TypeError, ValueError):
+        return False
+    return abs(fa - fb) <= max(rel, rel * max(abs(fa), abs(fb)))
 
 
 def check_dangling(outline, paper):

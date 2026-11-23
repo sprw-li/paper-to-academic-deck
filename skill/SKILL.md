@@ -81,7 +81,7 @@ Per-step CLIs — these are exactly the commands the orchestrator issues, in the
 | 1 | ingest | `python scripts/ingest.py run --input /input --work /app/work --out /app/output --dpi 200` | `work/source_inventory.json`, `work/case.json`, `work/paper.json`, `work/constraints.json`, `work/ingest_notes.json`, figure assets; **stages an input `content.json` to `work/content.json`** and reports it in `staged_into_work` |
 | 2 | outline | `python scripts/outline.py build --work /app/work --out /app/output` | `work/outline.json` |
 | 3 | notes | `python scripts/notes.py check --work /app/work` | `work/notes_report.json` (notes live in `outline.json`, and failing ones are repaired there) |
-| 4 | deck | `python scripts/deck.py build --work /app/work --out /app/output` | `out/deck.pptx`, `work/deck_report.json` |
+| 4 | deck | `python scripts/deck.py build --work /app/work --out /app/output --template <abs> [--starting-deck <abs>]` — **the orchestrator always appends the resolved template path**; if you invoke `deck.py` by hand, pass `--template` yourself or the case's template may not be found | `out/deck.pptx`, `work/deck_report.json` |
 | 5 | render | `python scripts/render.py run --work /app/work --out /app/output --dpi 200` | `out/deck.pdf`, `out/preview/slide-NN.png`, `work/render_report.json` |
 | 6 | result | (orchestrator) `python scripts/pptx.py resolve --work /app/work --out /app/output` | `out/result.json`, `out/change_record.json`, `out/speaker-notes.md` |
 | 7 | validate | `python scripts/validate.py run --work /app/work --out /app/output` | `work/validation_report.json`, `out/evidence_map.json` |
@@ -168,7 +168,8 @@ name the artefact.
 | G | template | deck opens in `python-pptx`; ≥90 % of slides use a template layout; theme overrides ≤ 3 and all listed; overflow flags all false |
 | H | notes | every content page has notes 40–800 chars; notes↔page-body token overlap ≤ 0.55; notes not empty on any slide |
 | I | render | `deck.pdf` exists and `pdf_pages == slides`; one PNG per slide; `render.method` truthful; missing fonts listed |
-| J | reproducibility | `change_record` non-empty; second run gives byte-identical `outline.json` and identical gate summary (or the difference is listed in `uncertainty`) |
+| J | reproducibility | `change_record` non-empty; second run gives byte-identical `outline.json` **and identical `source_inventory.json`**, an identical gate summary, and an identical `.pptx` by canonical content (member names + per-part sha256, timestamps stripped — ZIP raw bytes always differ) |
+| K | **delivered deck** | Run by `pptx.py::audit_delivered_deck` on the **`.pptx` the user receives**, not on the plan: every page's claim and every bullet must be present in its slide's real text, every planned note in that slide's notes part, and `check_fidelity` is re-run on the **delivered slide text** so a visible-but-untraceable number fails. Added because gates A–J evaluate `outline.json` and read only `slide_layout.name` from the deck, so a deck with empty slides or a mutated number still scored 9 pass / 0 fail. A gate K `fail` forces `status: failed`. Reported under `result.json.audit.gate_K_delivered_deck`. |
 
 Note that the orchestrator also sets `status` to `partial` whenever `result.json.uncertainty` is
 non-empty (`scripts/pptx.py` `gather`), so an honest disclosure costs the `ok` label on purpose —
