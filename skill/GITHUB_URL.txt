@@ -1,0 +1,2 @@
+https://github.com/sprw-li/paper-to-academic-deck
+skill/SKILL.md
