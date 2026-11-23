@@ -1,0 +1,144 @@
+{
+  "_label": "SYNTHETIC EXAMPLE - NOT AN OFFICIAL CASE",
+  "_note": "Authored page plan for the synthetic fixture paper (examples/synthetic-001). Every quote below is a verbatim substring of the span its locator resolves to in work/paper.json, and every number is copied exactly as the fixture paper writes it.",
+  "deck_title": "Visible-light photocatalysis with Ag-modified TiO2",
+  "subtitle": "Synthetic example fixture - not an official case",
+  "audience": "undergraduate chemistry seminar",
+  "mainline": {
+    "problem": "Anatase TiO2 absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV, so visible-light activity needs a modification such as a plasmonic metal.",
+    "method": "Silver was photodeposited on commercial anatase at nominal loadings of 0.5, 1.0, 2.0 and 5.0 wt%, and methylene blue degradation was measured under a 420 nm cut-off filter.",
+    "evidence": [
+      "Figure 1: normalised concentration C/C0 against irradiation time for bare TiO2 and the four silver loadings",
+      "Table 1: rate constants, BET area, band gap and 60 min removal for the whole series",
+      "Section 4: reuse over five cycles and the three mechanistic constraints"
+    ],
+    "conclusion": "For this probe molecule and this preparation route, 2.0 wt% silver is the optimum: it removes 92.4 % of the dye in 60 min against 41.7 % for bare TiO2.",
+    "limitations": [
+      "Only methylene blue in deionised water was tested; no real wastewater matrix and no total organic carbon measurement",
+      "Reusability was followed only to five cycles",
+      "Silver loadings were nominal and the actual silver content was not quantified by ICP"
+    ]
+  },
+  "pages": [
+    {
+      "role": "title",
+      "claim": "Visible-light photocatalysis with Ag-modified TiO2",
+      "bullets": [
+        {"text": "Problem, method, evidence and limitations from a four-page synthetic paper", "level": 0},
+        {"text": "Ten minutes, undergraduate chemistry seminar", "level": 0}
+      ],
+      "evidence": [],
+      "visual": {"asset": "none", "mode": "figure"},
+      "notes": "Synthetic example deck, generated for this Skill's own fixture: there is no real paper behind it and it must never be presented as an official case. Frame the talk in one sentence: a cheap catalyst that only works under ultraviolet light, and a silver decoration that lets visible light drive the same reaction. Say up front that the numbers come from a single probe molecule."
+    },
+    {
+      "role": "problem",
+      "claim": "TiO2 absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV",
+      "bullets": [
+        {"text": "Anatase is cheap, stable and non-toxic, but needs ultraviolet excitation", "level": 0},
+        {"text": "Three common fixes: doping, coupling, plasmonic metal decoration", "level": 0},
+        {"text": "Reported optimal silver loadings disagree, so a controlled series is needed", "level": 1}
+      ],
+      "evidence": [
+        {"locator": "Section 1", "kind": "section",
+         "quote": "absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV"}
+      ],
+      "visual": {"asset": "none", "mode": "figure"},
+      "notes": "Open with the constraint, not the material: the band gap is what limits the whole field, so everything that follows is about widening the usable part of the spectrum. If someone asks why not simply dope the lattice, the answer is in the next slide's design choice - the metal sits on the surface instead of inside the crystal."
+    },
+    {
+      "role": "method",
+      "claim": "Silver was photodeposited on anatase at nominal loadings up to 5.0 wt%",
+      "bullets": [
+        {"text": "Silver nitrate added dropwise under a 300 W xenon lamp", "level": 0},
+        {"text": "Screening tests used 100 mL of 10 mg/L dye and 0.5 g/L catalyst", "level": 0},
+        {"text": "Irradiation through a 420 nm cut-off filter, aliquots every 10 min", "level": 1},
+        {"text": "Concentration followed at 664 nm; rate constants from ln(C0/Ct) against time", "level": 1}
+      ],
+      "evidence": [
+        {"locator": "Section 2", "kind": "section",
+         "quote": "the nominal loadings were 0.5, 1.0, 2.0 and 5.0 wt% Ag"}
+      ],
+      "visual": {"asset": "none", "mode": "figure"},
+      "notes": "The design decision to underline is the cut-off filter: it removes the ultraviolet that bare titania would use, so any activity above it has to come from the silver. Stress that the loadings are nominal, which is a stated limitation rather than a measurement - this is why the last slide returns to it."
+    },
+    {
+      "role": "evidence",
+      "claim": "Ag/TiO2 (2.0 wt%) removes 92.4 % of the dye in 60 min, against 41.7 % for bare TiO2",
+      "bullets": [
+        {"text": "Bare TiO2 still removes some dye after 60 min, so the control matters", "level": 0},
+        {"text": "2.0 wt% Ag more than doubles the removal on the same timescale", "level": 0},
+        {"text": "5.0 wt% Ag is worse (63.5 %), consistent with surface screening", "level": 1}
+      ],
+      "evidence": [
+        {"locator": "Figure 1", "kind": "figure",
+         "quote": "Normalised concentration C/C0 against irradiation time for bare TiO2 (thin line, k_app = 0.0091 min-1) and 2.0 wt% Ag/TiO2 (thick line, k_app = 0.0432 min-1)"},
+        {"locator": "Section 3", "kind": "section",
+         "quote": "Bare TiO2 removed 41.7 % of the dye after 60 min. The 2.0 wt% sample removed 92.4 % in the same time"}
+      ],
+      "visual": {"asset": "F1", "mode": "figure"},
+      "notes": "This is the slide the talk is built around. Point at the vertical gap between the two curves at the right-hand edge and let the audience read it before you say the numbers. The interesting part is not that silver helps but that too much silver hurts - ask them to predict the 5.0 wt% point before you reveal it, using the error-bar question as the hook."
+    },
+    {
+      "role": "evidence",
+      "claim": "The rate constant rises from 0.0091 to 0.0432 at 2.0 wt% Ag and then falls",
+      "bullets": [
+        {"text": "BET area moves only 52.3 to 58.7, so the gain is not surface area", "level": 0},
+        {"text": "Band gap narrows only from 3.18 to 2.94, too little to explain it", "level": 0},
+        {"text": "5.0 wt% Ag is the worst performer of the series (0.0142)", "level": 1}
+      ],
+      "evidence": [
+        {"locator": "Table 1", "kind": "table",
+         "quote": "Ag/TiO2 (2.0 wt%) 2.0 58.7 2.94 0.0432 92.4"},
+        {"locator": "Section 3", "kind": "section",
+         "quote": "Table 1 collects the fitted rate constants together with the textural and optical data"}
+      ],
+      "visual": {"asset": "T1", "mode": "table"},
+      "notes": "The table exists to rule out the two boring explanations - more surface, or a smaller gap - so walk the audience down those two columns first and then across to the rate constant. If the question is why the trend reverses, defer it: the mechanism slide covers screening, and the honest answer is that the series has not been characterised below the nominal loadings."
+    },
+    {
+      "role": "evidence",
+      "claim": "The reused 2.0 wt% catalyst still removes 88.6 % of the dye after five cycles",
+      "bullets": [
+        {"text": "Stable activity argues against silver leaching as the main process", "level": 0},
+        {"text": "Rate constant grows by a factor of 4.7 while the gap shifts 0.24 eV", "level": 0},
+        {"text": "BET area changes by less than 12 %, another non-explanation", "level": 1}
+      ],
+      "evidence": [
+        {"locator": "Section 4", "kind": "section",
+         "quote": "the reused 2.0 wt% catalyst still removed 88.6 % after five cycles"}
+      ],
+      "visual": {"asset": "none", "mode": "figure"},
+      "notes": "Three observations are doing the work here, and each one removes an alternative explanation rather than proving the mechanism. Be explicit that mechanism is inference, not measurement: no scavenger study was run, so the plasmonic-plus-Schottky story is the best account of the evidence, not a verified pathway."
+    },
+    {
+      "role": "conclusion",
+      "claim": "For this probe molecule and this route, 2.0 wt% silver is the optimum",
+      "bullets": [
+        {"text": "Gain is attributed to plasmonic absorption and charge separation", "level": 0},
+        {"text": "The optimum is a competition between enhancement and screening", "level": 0}
+      ],
+      "evidence": [
+        {"locator": "Section 4", "kind": "section",
+         "quote": "for this probe molecule and this preparation route, 2.0 wt% silver is the optimum"}
+      ],
+      "visual": {"asset": "none", "mode": "figure"},
+      "notes": "Close the argument in one sentence and resist the temptation to generalise: the claim is deliberately narrow, tied to one dye and one preparation route. If asked whether 2.0 wt% transfers to another substrate, the honest answer is that the screening mechanism suggests a similar optimum but nothing here measures it."
+    },
+    {
+      "role": "limitation",
+      "claim": "One probe molecule in deionised water, and only five reuse cycles",
+      "bullets": [
+        {"text": "No real wastewater matrix, no total organic carbon, no scavenger study", "level": 0},
+        {"text": "Reusability followed only to five cycles, so long-term stability is open", "level": 0},
+        {"text": "Silver loadings nominal; content not quantified by ICP", "level": 1}
+      ],
+      "evidence": [
+        {"locator": "Section 5", "kind": "section",
+         "quote": "Only one probe molecule (methylene blue) was tested, and only in deionised water"}
+      ],
+      "visual": {"asset": "none", "mode": "figure"},
+      "notes": "State the boundaries before the audience finds them, and say which one you would test next and why: the real wastewater matrix changes the chemistry far more than another cycle count. Ending on a known limit is stronger than ending on a claim nobody has tested."
+    }
+  ]
+}

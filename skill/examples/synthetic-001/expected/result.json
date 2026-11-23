@@ -1,0 +1,1629 @@
+{
+  "case_id": "synthetic-001",
+  "status": "partial",
+  "deck_pptx_path": "deck.pptx",
+  "render_pdf_path": "deck.pdf",
+  "preview_png_files": [
+    "preview/slide-01.png",
+    "preview/slide-02.png",
+    "preview/slide-03.png",
+    "preview/slide-04.png",
+    "preview/slide-05.png",
+    "preview/slide-06.png",
+    "preview/slide-07.png",
+    "preview/slide-08.png"
+  ],
+  "outline_structure": {
+    "items": [
+      {
+        "index": 1,
+        "role": "title",
+        "claim": "Visible-light photocatalysis with Ag-modified TiO2",
+        "bullets": [
+          {
+            "text": "Problem, method, evidence and limitations from a four-page synthetic paper",
+            "level": 0
+          },
+          {
+            "text": "Ten minutes, undergraduate chemistry seminar",
+            "level": 0
+          }
+        ],
+        "evidence": [],
+        "visual": {
+          "asset": "none",
+          "mode": "figure",
+          "alt_text": ""
+        },
+        "layout": "Title Slide"
+      },
+      {
+        "index": 2,
+        "role": "problem",
+        "claim": "TiO2 absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV",
+        "bullets": [
+          {
+            "text": "Anatase is cheap, stable and non-toxic, but needs ultraviolet excitation",
+            "level": 0
+          },
+          {
+            "text": "Three common fixes: doping, coupling, plasmonic metal decoration",
+            "level": 0
+          },
+          {
+            "text": "Reported optimal silver loadings disagree, so a controlled series is needed",
+            "level": 1
+          }
+        ],
+        "evidence": [
+          {
+            "page": 2,
+            "locator": "Section 1",
+            "kind": "section",
+            "quote": "absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV",
+            "verified": true,
+            "resolved": {
+              "id": "S2",
+              "page": 2,
+              "label": "1. Introduction"
+            }
+          }
+        ],
+        "visual": {
+          "asset": "none",
+          "mode": "figure",
+          "alt_text": ""
+        },
+        "layout": "Title and Content"
+      },
+      {
+        "index": 3,
+        "role": "method",
+        "claim": "Silver was photodeposited on anatase at nominal loadings up to 5.0 wt%",
+        "bullets": [
+          {
+            "text": "Silver nitrate added dropwise under a 300 W xenon lamp",
+            "level": 0
+          },
+          {
+            "text": "Screening tests used 100 mL of 10 mg/L dye and 0.5 g/L catalyst",
+            "level": 0
+          },
+          {
+            "text": "Irradiation through a 420 nm cut-off filter, aliquots every 10 min",
+            "level": 1
+          },
+          {
+            "text": "Concentration followed at 664 nm; rate constants from ln(C0/Ct) against time",
+            "level": 1
+          }
+        ],
+        "evidence": [
+          {
+            "page": 3,
+            "locator": "Section 2",
+            "kind": "section",
+            "quote": "the nominal loadings were 0.5, 1.0, 2.0 and 5.0 wt% Ag",
+            "verified": true,
+            "resolved": {
+              "id": "S3",
+              "page": 2,
+              "label": "2. Materials and methods"
+            }
+          }
+        ],
+        "visual": {
+          "asset": "none",
+          "mode": "figure",
+          "alt_text": ""
+        },
+        "layout": "Title and Content"
+      },
+      {
+        "index": 4,
+        "role": "evidence",
+        "claim": "Ag/TiO2 (2.0 wt%) removes 92.4 % of the dye in 60 min, against 41.7 % for bare TiO2",
+        "bullets": [
+          {
+            "text": "Bare TiO2 still removes some dye after 60 min, so the control matters",
+            "level": 0
+          },
+          {
+            "text": "2.0 wt% Ag more than doubles the removal on the same timescale",
+            "level": 0
+          },
+          {
+            "text": "5.0 wt% Ag is worse (63.5 %), consistent with surface screening",
+            "level": 1
+          }
+        ],
+        "evidence": [
+          {
+            "page": 4,
+            "locator": "Figure 1",
+            "kind": "figure",
+            "quote": "Normalised concentration C/C0 against irradiation time for bare TiO2 (thin line, k_app = 0.0091 min-1) and 2.0 wt% Ag/TiO2 (thick line, k_app = 0.0432 min-1)",
+            "verified": true,
+            "resolved": {
+              "id": "F1",
+              "page": 3,
+              "label": "Figure 1"
+            }
+          },
+          {
+            "page": 4,
+            "locator": "Section 3",
+            "kind": "section",
+            "quote": "Bare TiO2 removed 41.7 % of the dye after 60 min. The 2.0 wt% sample removed 92.4 % in the same time",
+            "verified": true,
+            "resolved": {
+              "id": "S4",
+              "page": 3,
+              "label": "3. Results"
+            }
+          }
+        ],
+        "visual": {
+          "asset": "<scratch>/w/assets/fig-F1.png",
+          "mode": "figure",
+          "alt_text": ""
+        },
+        "layout": "Title and Content"
+      },
+      {
+        "index": 5,
+        "role": "evidence",
+        "claim": "The rate constant rises from 0.0091 to 0.0432 at 2.0 wt% Ag and then falls",
+        "bullets": [
+          {
+            "text": "BET area moves only 52.3 to 58.7, so the gain is not surface area",
+            "level": 0
+          },
+          {
+            "text": "Band gap narrows only from 3.18 to 2.94, too little to explain it",
+            "level": 0
+          },
+          {
+            "text": "5.0 wt% Ag is the worst performer of the series (0.0142)",
+            "level": 1
+          }
+        ],
+        "evidence": [
+          {
+            "page": 5,
+            "locator": "Table 1",
+            "kind": "table",
+            "quote": "Ag/TiO2 (2.0 wt%) 2.0 58.7 2.94 0.0432 92.4",
+            "verified": true,
+            "resolved": {
+              "id": "T1",
+              "page": 3,
+              "label": "Table 1"
+            }
+          },
+          {
+            "page": 5,
+            "locator": "Section 3",
+            "kind": "section",
+            "quote": "Table 1 collects the fitted rate constants together with the textural and optical data",
+            "verified": true,
+            "resolved": {
+              "id": "S4",
+              "page": 3,
+              "label": "3. Results"
+            }
+          }
+        ],
+        "visual": {
+          "asset": "none",
+          "mode": "table",
+          "alt_text": ""
+        },
+        "layout": "Title and Content"
+      },
+      {
+        "index": 6,
+        "role": "evidence",
+        "claim": "The reused 2.0 wt% catalyst still removes 88.6 % of the dye after five cycles",
+        "bullets": [
+          {
+            "text": "Stable activity argues against silver leaching as the main process",
+            "level": 0
+          },
+          {
+            "text": "Rate constant grows by a factor of 4.7 while the gap shifts 0.24 eV",
+            "level": 0
+          },
+          {
+            "text": "BET area changes by less than 12 %, another non-explanation",
+            "level": 1
+          }
+        ],
+        "evidence": [
+          {
+            "page": 6,
+            "locator": "Section 4",
+            "kind": "section",
+            "quote": "the reused 2.0 wt% catalyst still removed 88.6 % after five cycles",
+            "verified": true,
+            "resolved": {
+              "id": "S5",
+              "page": 4,
+              "label": "4. Discussion and conclusion"
+            }
+          }
+        ],
+        "visual": {
+          "asset": "none",
+          "mode": "figure",
+          "alt_text": ""
+        },
+        "layout": "Title and Content"
+      },
+      {
+        "index": 7,
+        "role": "conclusion",
+        "claim": "For this probe molecule and this route, 2.0 wt% silver is the optimum",
+        "bullets": [
+          {
+            "text": "Gain is attributed to plasmonic absorption and charge separation",
+            "level": 0
+          },
+          {
+            "text": "The optimum is a competition between enhancement and screening",
+            "level": 0
+          }
+        ],
+        "evidence": [
+          {
+            "page": 7,
+            "locator": "Section 4",
+            "kind": "section",
+            "quote": "for this probe molecule and this preparation route, 2.0 wt% silver is the optimum",
+            "verified": true,
+            "resolved": {
+              "id": "S5",
+              "page": 4,
+              "label": "4. Discussion and conclusion"
+            }
+          }
+        ],
+        "visual": {
+          "asset": "none",
+          "mode": "figure",
+          "alt_text": ""
+        },
+        "layout": "Title and Content"
+      },
+      {
+        "index": 8,
+        "role": "limitation",
+        "claim": "One probe molecule in deionised water, and only five reuse cycles",
+        "bullets": [
+          {
+            "text": "No real wastewater matrix, no total organic carbon, no scavenger study",
+            "level": 0
+          },
+          {
+            "text": "Reusability followed only to five cycles, so long-term stability is open",
+            "level": 0
+          },
+          {
+            "text": "Silver loadings nominal; content not quantified by ICP",
+            "level": 1
+          }
+        ],
+        "evidence": [
+          {
+            "page": 8,
+            "locator": "Section 5",
+            "kind": "section",
+            "quote": "Only one probe molecule (methylene blue) was tested, and only in deionised water",
+            "verified": true,
+            "resolved": {
+              "id": "S6",
+              "page": 4,
+              "label": "5. Limitations"
+            }
+          }
+        ],
+        "visual": {
+          "asset": "none",
+          "mode": "figure",
+          "alt_text": ""
+        },
+        "layout": "Title and Content"
+      }
+    ]
+  },
+  "evidence_mapping": "evidence_map.json",
+  "speaker_notes_text": "speaker-notes.md",
+  "run_status": "partial",
+  "slide_count": 8,
+  "known_uncertainties": [
+    "figure assets are rasterised page crops (source fidelity: page-crop), not the original embedded vector/raster objects; this is disclosed per figure in `asset_source`",
+    "step 'ingest' exited 1: ",
+    "step 'outline' exited 1: ",
+    "step 'validate' exited 1: ",
+    "preview PDF/PNG were produced by the internal layout renderer (method='internal-layout'), not by a PowerPoint/LibreOffice render; layout fidelity is model-level, not byte-level"
+  ],
+  "change_log": "[{\"at\": \"2026-11-23T05:26:16+00:00\", \"finalized_at\": \"2026-11-23T05:26:22+00:00\", \"what\": \"pipeline run over <scratch>\\\\input\", \"why\": \"produce editable deck, page-level evidence map and rendered previews\", \"steps\": [{\"step\": \"ingest\", \"exit\": 1, \"skipped\": null}, {\"step\": \"outline\", \"exit\": 1, \"skipped\": null}, {\"step\": \"notes\", \"exit\": 0, \"skipped\": null}, {\"step\": \"deck\", \"exit\": 0, \"skipped\": null}, {\"step\": \"render\", \"exit\": 0, \"skipped\": null}, {\"step\": \"result\", \"exit\": 0, \"skipped\": null}, {\"step\": \"validate\", \"exit\": 1, \"skipped\": null}]}]",
+  "title": "Visible-light photocatalysis with Ag-modified TiO2",
+  "language_code": "en",
+  "sources_used": [
+    {
+      "rel": "case.json",
+      "sha256": "b822c7d39b7591605dca9c80fc70e75849bda6571833722f41b55ea71cf9365a",
+      "bytes": 1693,
+      "class": "json"
+    },
+    {
+      "rel": "content.json",
+      "sha256": "6729adcc1d70aee9a0a9d6b13d438e1c6cc6415776c2d551d5a3b3ca8994296e",
+      "bytes": 10001,
+      "class": "json"
+    },
+    {
+      "rel": "paper.pdf",
+      "sha256": "e9c2c11039a75dee44d3cb80934e6635f69bd8faa346d4ff9c8b2aa104a01bd4",
+      "bytes": 95722,
+      "class": "paper_pdf",
+      "pages": 4
+    },
+    {
+      "rel": "task.md",
+      "sha256": "6e83a99db6d7f4dfcdd5e5d52af1066f25fa9dce640fe070a6ee462e07e6a587",
+      "bytes": 3060,
+      "class": "text"
+    },
+    {
+      "rel": "template.pptx",
+      "sha256": "ebfde7841a9156e4338d96e5aa697fdd7c37db2c16335a684b3be3049c95aa28",
+      "bytes": 27584,
+      "class": "deck_candidate"
+    }
+  ],
+  "summary_answer": "Anatase TiO2 absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV, so visible-light activity needs a modification such as a plasmonic metal. Silver was photodeposited on commercial anatase at nominal loadings of 0.5, 1.0, 2.0 and 5.0 wt%, and methylene blue degradation was measured under a 420 nm cut-off filter. For this probe molecule and this preparation route, 2.0 wt% silver is the optimum: it removes 92.4 % of the dye in 60 min against 41.7 % for bare TiO2.",
+  "font_template_version": {
+    "method": "internal-layout",
+    "faithful_pptx_render": false,
+    "pdf": "deck.pdf",
+    "pdf_pages": 8,
+    "pngs": [
+      "preview/slide-01.png",
+      "preview/slide-02.png",
+      "preview/slide-03.png",
+      "preview/slide-04.png",
+      "preview/slide-05.png",
+      "preview/slide-06.png",
+      "preview/slide-07.png",
+      "preview/slide-08.png"
+    ],
+    "png_dpi": 150,
+    "fonts": {
+      "embedded": [
+        "/CELQTL+Calibri",
+        "/CFVATN+Calibri"
+      ],
+      "missing": [],
+      "fallback_used": [
+        "DejaVu Sans",
+        "Arial"
+      ]
+    },
+    "fallbacks": [
+      "soffice/LibreOffice not found -> internal-layout renderer used (searched: PATH:soffice, PATH:soffice.exe, PATH:soffice.bin, PATH:libreoffice, C:\\Program Files\\LibreOffice\\program\\soffice.exe, C:\\Program Files (x86)\\LibreOffice\\program\\soffice.exe, C:\\Program Files\\LibreOffice 7\\program\\soffice.exe, C:\\Program Files\\LibreOffice 24.2\\program\\soffice.exe, /usr/bin/soffice, /usr/local/bin/soffice, /opt/libreoffice/program/soffice, /snap/bin/libreoffice, /Applications/LibreOffice.app/Contents/MacOS/soffice)"
+    ]
+  },
+  "audit_gates": {
+    "gates": {
+      "A": "pass",
+      "B": "pass",
+      "C": "pass",
+      "D": "pass",
+      "E": "pass",
+      "F": "pass",
+      "G": "pass",
+      "H": "pass",
+      "I": "warn",
+      "J": "warn"
+    },
+    "gate_detail": [
+      {
+        "id": "A",
+        "name": "contract",
+        "status": "pass",
+        "evidence": "keys=18 filled=18 filled_or_declared=18 unmapped_declared=1 missing=0 case_id=True status=partial",
+        "details": {
+          "contract_keys": 18,
+          "filled": 18,
+          "missing": [],
+          "declared_unmapped": [
+            "extra_field"
+          ],
+          "unmapped_entry_shape": [
+            "dict"
+          ],
+          "unmapped_entries_are_strings": false,
+          "case_id": "synthetic-001",
+          "status": "partial",
+          "errors": {}
+        },
+        "elapsed_ms": 0.1
+      },
+      {
+        "id": "B",
+        "name": "mainline",
+        "status": "pass",
+        "evidence": "pages=8 roles(problem/method/evidence/conclusion)=1/1/3/1 mainline=3/3 cap=8",
+        "details": {
+          "pages_source": "outline.json",
+          "roles": {
+            "title": 1,
+            "problem": 1,
+            "method": 1,
+            "evidence": 3,
+            "conclusion": 1,
+            "limitation": 1
+          },
+          "mainline_present": [
+            "problem",
+            "method",
+            "conclusion"
+          ],
+          "mainline_source": "outline.json",
+          "notes": {}
+        },
+        "elapsed_ms": 0.0
+      },
+      {
+        "id": "C",
+        "name": "density",
+        "status": "pass",
+        "evidence": "pages=8 claim_empty=0 claim_over_120=0 bullets_over_6=0 bullet_over_90=0 no_bullets=0 multi_claim=0",
+        "details": {
+          "pages_checked": 8,
+          "claim_empty": [],
+          "over_claim_chars": [],
+          "over_bullets": [],
+          "no_bullets": [],
+          "multi_claim": [],
+          "limits": {
+            "claim_max": 120,
+            "bullets_max": 6,
+            "bullet_chars_max": 90
+          },
+          "pages_source": "outline.json"
+        },
+        "elapsed_ms": 0.0
+      },
+      {
+        "id": "D",
+        "name": "evidence",
+        "status": "pass",
+        "evidence": "pages=8 locators=9 resolved=9 dangling=0 pages_without_evidence=0 resolver=evidence.py",
+        "details": {
+          "pages_checked": 8,
+          "locators_total": 9,
+          "locators_resolved": 9,
+          "dangling": [],
+          "pages_without_evidence": [],
+          "paper_pages": 4,
+          "resolver": "evidence.py",
+          "resolver_reason": null,
+          "engine_error": null,
+          "engine_dangling_violations": 0,
+          "resolver_divergence": []
+        },
+        "elapsed_ms": 0.3
+      },
+      {
+        "id": "E",
+        "name": "fidelity",
+        "status": "pass",
+        "evidence": "pages=8 numeric_tokens=33 number_violations=0 quote_violations=0 resolver=evidence.py",
+        "details": {
+          "pages_checked": 8,
+          "numeric_tokens": 33,
+          "number_violations": [],
+          "quote_violations": [],
+          "violation_counts": {
+            "numbers": 0,
+            "quotes": 0
+          },
+          "resolver": "evidence.py",
+          "resolver_reason": null,
+          "engine_errors": []
+        },
+        "elapsed_ms": 13.6
+      },
+      {
+        "id": "F",
+        "name": "no-fabrication",
+        "status": "pass",
+        "evidence": "pages=8 cited_labels=9 absent_labels=0 schematic_as_data=0 engine_violations=0 resolver=evidence.py",
+        "details": {
+          "pages_checked": 8,
+          "cited_labels": 9,
+          "absent_labels": [],
+          "schematic_as_data": [],
+          "resolver": "evidence.py",
+          "resolver_reason": null,
+          "engine_no_fabrication_violations": 0,
+          "engine_error": null,
+          "supplementary_rule": "schematic_as_data (documented wrapper over evidence.numeric_tokens)"
+        },
+        "elapsed_ms": 4.7
+      },
+      {
+        "id": "G",
+        "name": "template",
+        "status": "pass",
+        "evidence": "slides=8 deck_opened=True slides_in_deck=8 template_layouts=11 used_template=8 pct=1.000 overrides=0 overflow=0 slide_size_match=True",
+        "details": {
+          "deck": "<scratch>\\o\\deck.pptx",
+          "opened_in_python_pptx": true,
+          "open_reason": null,
+          "slides_in_report": 8,
+          "slides_in_deck": 8,
+          "layout_names_in_deck": {
+            "1": "Title and Content",
+            "2": "Title and Content",
+            "3": "Title and Content",
+            "4": "Title and Content",
+            "5": "Section Header",
+            "6": "Title and Content",
+            "7": "Section Header",
+            "8": "Title and Content"
+          },
+          "template_rel": "template.pptx",
+          "template_layouts": [
+            "Blank",
+            "Comparison",
+            "Content with Caption",
+            "Picture with Caption",
+            "Section Header",
+            "Title Only",
+            "Title Slide",
+            "Title and Content",
+            "Title and Vertical Text",
+            "Two Content",
+            "Vertical Title and Text"
+          ],
+          "template_reason": null,
+          "slides_using_template_layout": 8,
+          "pct_template_layout": 1.0,
+          "theme_overrides": 0,
+          "theme_overrides_listed": null,
+          "overflow_slides": [],
+          "template_identity": {
+            "deck_slide_size_emu": [
+              9144000,
+              6858000
+            ],
+            "template_slide_size_emu": [
+              9144000,
+              6858000
+            ],
+            "template_path": "<scratch>\\input\\template.pptx",
+            "slide_size_match": true,
+            "deck_theme_fonts": {
+              "major": "Calibri",
+              "minor": "Calibri"
+            },
+            "template_theme_fonts": {
+              "major": "Calibri",
+              "minor": "Calibri"
+            },
+            "theme_fonts_match": true
+          },
+          "body_less_layouts": [],
+          "unmeasured_overflow_slides": []
+        },
+        "elapsed_ms": 3233.6
+      },
+      {
+        "id": "H",
+        "name": "notes",
+        "status": "pass",
+        "evidence": "content_pages=7 notes_empty=0 notes_short_40=0 notes_long_800=0 overlap_gt_0.55=0 max_overlap=0.3968",
+        "details": {
+          "content_pages": 7,
+          "notes_empty": [],
+          "notes_short": [],
+          "notes_long": [],
+          "overlap_violations": [],
+          "overlaps": [
+            {
+              "page": 2,
+              "overlap": 0.3729
+            },
+            {
+              "page": 3,
+              "overlap": 0.2222
+            },
+            {
+              "page": 4,
+              "overlap": 0.2464
+            },
+            {
+              "page": 5,
+              "overlap": 0.3968
+            },
+            {
+              "page": 6,
+              "overlap": 0.2041
+            },
+            {
+              "page": 7,
+              "overlap": 0.3654
+            },
+            {
+              "page": 8,
+              "overlap": 0.1522
+            }
+          ],
+          "limits": {
+            "min": 40,
+            "max": 800,
+            "overlap_max": 0.55
+          }
+        },
+        "elapsed_ms": 2.5
+      },
+      {
+        "id": "I",
+        "name": "render",
+        "status": "warn",
+        "evidence": "pdf_files=1 pdf_pages_actual=8 pdf_pages_claimed=8 slides=8 pngs_claimed=8 pngs_present=8 method=internal-layout faithful=False fonts_missing=0model render (internal-layout), not a PowerPoint render; faithful=false",
+        "details": {
+          "pdf_path": "<scratch>\\o\\deck.pdf",
+          "pdf_pages_reread": 8,
+          "pdf_pages_claimed": 8,
+          "pdf_reason": null,
+          "slides": 8,
+          "pngs_claimed": 8,
+          "pngs_present": 8,
+          "method": "internal-layout",
+          "faithful_pptx_render": false,
+          "fonts_missing": []
+        },
+        "elapsed_ms": 2190.6
+      },
+      {
+        "id": "J",
+        "name": "reproducibility",
+        "status": "warn",
+        "evidence": "change_record=1 outline_sha256=7bfae594c2ed source_inventory_sha256=1bb42923f77d archive_canonical=4b718f149be0 baseline=absent ; first observed run: baseline recorded, NO second run to compare (identity unproven)",
+        "details": {
+          "change_record_entries": 1,
+          "outline_sha256": "7bfae594c2edb70c3f80999313ff5212a2a301d0b44ce598acd03b0c9d816bee",
+          "source_inventory_sha256": "1bb42923f77d4789c888b46863e34670ed9f9aa1b33fc8c888b50943d844d088",
+          "archive_path": "<scratch>\\o\\deck.pptx",
+          "archive_canonical_sha256": "4b718f149be00928c9fa8caaba594e7186ba202a44b113983fc969a819d7c07d",
+          "archive_note": "72 members, 66125 bytes",
+          "baseline_schema": 2,
+          "baseline_stale_reason": null,
+          "archive_compare_method": "member names + per-member sha256, sorted, timestamps stripped; raw ZIP bytes are not compared because python-pptx stamps wall-clock time into local headers (§6 J r4)",
+          "baseline_path": "<scratch>\\w\\verify\\repro\\outline_baseline.json",
+          "baseline_error": "missing:<scratch>\\w\\verify\\repro\\outline_baseline.json",
+          "gate_summary": [
+            [
+              "B",
+              "pass"
+            ],
+            [
+              "C",
+              "pass"
+            ],
+            [
+              "D",
+              "pass"
+            ],
+            [
+              "E",
+              "pass"
+            ],
+            [
+              "F",
+              "pass"
+            ],
+            [
+              "G",
+              "pass"
+            ],
+            [
+              "H",
+              "pass"
+            ],
+            [
+              "I",
+              "warn"
+            ]
+          ],
+          "gate_summary_note": "gates B..I compared; A and J excluded as self-referential",
+          "uncertainty_entries": 4,
+          "baseline_written": true
+        },
+        "elapsed_ms": 48.3
+      }
+    ],
+    "steps": [
+      {
+        "step": "ingest",
+        "exit": 1,
+        "skipped": null
+      },
+      {
+        "step": "outline",
+        "exit": 1,
+        "skipped": null
+      },
+      {
+        "step": "notes",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "deck",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "render",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "result",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "validate",
+        "exit": 1,
+        "skipped": null
+      }
+    ],
+    "render": {
+      "method": "internal-layout",
+      "faithful_pptx_render": false
+    },
+    "notes": {
+      "ok": true,
+      "limits": {
+        "min": 40,
+        "max": 800,
+        "overlap_max": 0.55
+      },
+      "overlap_metric": "|tokens(notes) & tokens(claim+bullets)| / |tokens(notes)| (same function as validate.py token_overlap)",
+      "pages_total": 8,
+      "content_pages": 7,
+      "pages_missing": 0,
+      "pages_missing_before": 0,
+      "pages_short": [],
+      "pages_long": [],
+      "overlap_violations": [],
+      "overlap_max": 0.3968,
+      "overlap_mean": 0.28,
+      "worst_offenders": [
+        {
+          "page": 5,
+          "overlap": 0.3968,
+          "chars": 366,
+          "source": "original"
+        },
+        {
+          "page": 2,
+          "overlap": 0.3729,
+          "chars": 326,
+          "source": "original"
+        },
+        {
+          "page": 7,
+          "overlap": 0.3654,
+          "chars": 316,
+          "source": "original"
+        },
+        {
+          "page": 4,
+          "overlap": 0.2464,
+          "chars": 353,
+          "source": "original"
+        },
+        {
+          "page": 3,
+          "overlap": 0.2222,
+          "chars": 302,
+          "source": "original"
+        }
+      ],
+      "pages": [
+        {
+          "index": 1,
+          "role": "title",
+          "present": true,
+          "chars": 376,
+          "in_range": true,
+          "overlap": 0.1667,
+          "notes_tokens": 66,
+          "body_tokens": 23,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 2,
+          "role": "problem",
+          "present": true,
+          "chars": 326,
+          "in_range": true,
+          "overlap": 0.3729,
+          "notes_tokens": 59,
+          "body_tokens": 47,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 3,
+          "role": "method",
+          "present": true,
+          "chars": 302,
+          "in_range": true,
+          "overlap": 0.2222,
+          "notes_tokens": 54,
+          "body_tokens": 64,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 4,
+          "role": "evidence",
+          "present": true,
+          "chars": 353,
+          "in_range": true,
+          "overlap": 0.2464,
+          "notes_tokens": 69,
+          "body_tokens": 58,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 5,
+          "role": "evidence",
+          "present": true,
+          "chars": 366,
+          "in_range": true,
+          "overlap": 0.3968,
+          "notes_tokens": 63,
+          "body_tokens": 62,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 6,
+          "role": "evidence",
+          "present": true,
+          "chars": 310,
+          "in_range": true,
+          "overlap": 0.2041,
+          "notes_tokens": 49,
+          "body_tokens": 52,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 7,
+          "role": "conclusion",
+          "present": true,
+          "chars": 316,
+          "in_range": true,
+          "overlap": 0.3654,
+          "notes_tokens": 52,
+          "body_tokens": 32,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 8,
+          "role": "limitation",
+          "present": true,
+          "chars": 261,
+          "in_range": true,
+          "overlap": 0.1522,
+          "notes_tokens": 46,
+          "body_tokens": 42,
+          "source": "original",
+          "ok": true
+        }
+      ],
+      "notes_file": "<scratch>\\w\\notes.json",
+      "outline": "<scratch>\\w\\outline.json",
+      "repaired": [],
+      "backup": null,
+      "mode": "check"
+    }
+  },
+  "extra_field": "unrecognised output_contract key 'extra_field' (no semantic family matched); case_id=synthetic-001 status=partial deck=None — a full run summary is available in result.json.audit",
+  "output_contract_unmapped": [
+    {
+      "key": "extra_field",
+      "reason": "no semantic family matched this key name",
+      "filled_with": "run-summary"
+    }
+  ],
+  "deliverables": {
+    "deck_pptx": "deck.pptx",
+    "deck_pdf": "deck.pdf",
+    "previews": [
+      "preview/slide-01.png",
+      "preview/slide-02.png",
+      "preview/slide-03.png",
+      "preview/slide-04.png",
+      "preview/slide-05.png",
+      "preview/slide-06.png",
+      "preview/slide-07.png",
+      "preview/slide-08.png"
+    ],
+    "outline": "<scratch>/w/outline.json",
+    "evidence_map": "evidence_map.json",
+    "notes": "speaker-notes.md",
+    "change_record": "change_record.json"
+  },
+  "mainline_summary": "Anatase TiO2 absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV, so visible-light activity needs a modification such as a plasmonic metal. Silver was photodeposited on commercial anatase at nominal loadings of 0.5, 1.0, 2.0 and 5.0 wt%, and methylene blue degradation was measured under a 420 nm cut-off filter. For this probe molecule and this preparation route, 2.0 wt% silver is the optimum: it removes 92.4 % of the dye in 60 min against 41.7 % for bare TiO2.",
+  "sources": [
+    {
+      "rel": "case.json",
+      "sha256": "b822c7d39b7591605dca9c80fc70e75849bda6571833722f41b55ea71cf9365a",
+      "bytes": 1693,
+      "class": "json"
+    },
+    {
+      "rel": "content.json",
+      "sha256": "6729adcc1d70aee9a0a9d6b13d438e1c6cc6415776c2d551d5a3b3ca8994296e",
+      "bytes": 10001,
+      "class": "json"
+    },
+    {
+      "rel": "paper.pdf",
+      "sha256": "e9c2c11039a75dee44d3cb80934e6635f69bd8faa346d4ff9c8b2aa104a01bd4",
+      "bytes": 95722,
+      "class": "paper_pdf",
+      "pages": 4
+    },
+    {
+      "rel": "task.md",
+      "sha256": "6e83a99db6d7f4dfcdd5e5d52af1066f25fa9dce640fe070a6ee462e07e6a587",
+      "bytes": 3060,
+      "class": "text"
+    },
+    {
+      "rel": "template.pptx",
+      "sha256": "ebfde7841a9156e4338d96e5aa697fdd7c37db2c16335a684b3be3049c95aa28",
+      "bytes": 27584,
+      "class": "deck_candidate"
+    }
+  ],
+  "uncertainty": [
+    "figure assets are rasterised page crops (source fidelity: page-crop), not the original embedded vector/raster objects; this is disclosed per figure in `asset_source`",
+    "step 'ingest' exited 1: ",
+    "step 'outline' exited 1: ",
+    "step 'validate' exited 1: ",
+    "preview PDF/PNG were produced by the internal layout renderer (method='internal-layout'), not by a PowerPoint/LibreOffice render; layout fidelity is model-level, not byte-level"
+  ],
+  "change_record": [
+    {
+      "at": "2026-11-23T05:26:16+00:00",
+      "finalized_at": "2026-11-23T05:26:22+00:00",
+      "what": "pipeline run over <scratch>\\input",
+      "why": "produce editable deck, page-level evidence map and rendered previews",
+      "steps": [
+        {
+          "step": "ingest",
+          "exit": 1,
+          "skipped": null
+        },
+        {
+          "step": "outline",
+          "exit": 1,
+          "skipped": null
+        },
+        {
+          "step": "notes",
+          "exit": 0,
+          "skipped": null
+        },
+        {
+          "step": "deck",
+          "exit": 0,
+          "skipped": null
+        },
+        {
+          "step": "render",
+          "exit": 0,
+          "skipped": null
+        },
+        {
+          "step": "result",
+          "exit": 0,
+          "skipped": null
+        },
+        {
+          "step": "validate",
+          "exit": 1,
+          "skipped": null
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "gates": {
+      "A": "pass",
+      "B": "pass",
+      "C": "pass",
+      "D": "pass",
+      "E": "pass",
+      "F": "pass",
+      "G": "pass",
+      "H": "pass",
+      "I": "warn",
+      "J": "warn"
+    },
+    "gate_detail": [
+      {
+        "id": "A",
+        "name": "contract",
+        "status": "pass",
+        "evidence": "keys=18 filled=18 filled_or_declared=18 unmapped_declared=1 missing=0 case_id=True status=partial",
+        "details": {
+          "contract_keys": 18,
+          "filled": 18,
+          "missing": [],
+          "declared_unmapped": [
+            "extra_field"
+          ],
+          "unmapped_entry_shape": [
+            "dict"
+          ],
+          "unmapped_entries_are_strings": false,
+          "case_id": "synthetic-001",
+          "status": "partial",
+          "errors": {}
+        },
+        "elapsed_ms": 0.1
+      },
+      {
+        "id": "B",
+        "name": "mainline",
+        "status": "pass",
+        "evidence": "pages=8 roles(problem/method/evidence/conclusion)=1/1/3/1 mainline=3/3 cap=8",
+        "details": {
+          "pages_source": "outline.json",
+          "roles": {
+            "title": 1,
+            "problem": 1,
+            "method": 1,
+            "evidence": 3,
+            "conclusion": 1,
+            "limitation": 1
+          },
+          "mainline_present": [
+            "problem",
+            "method",
+            "conclusion"
+          ],
+          "mainline_source": "outline.json",
+          "notes": {}
+        },
+        "elapsed_ms": 0.0
+      },
+      {
+        "id": "C",
+        "name": "density",
+        "status": "pass",
+        "evidence": "pages=8 claim_empty=0 claim_over_120=0 bullets_over_6=0 bullet_over_90=0 no_bullets=0 multi_claim=0",
+        "details": {
+          "pages_checked": 8,
+          "claim_empty": [],
+          "over_claim_chars": [],
+          "over_bullets": [],
+          "no_bullets": [],
+          "multi_claim": [],
+          "limits": {
+            "claim_max": 120,
+            "bullets_max": 6,
+            "bullet_chars_max": 90
+          },
+          "pages_source": "outline.json"
+        },
+        "elapsed_ms": 0.0
+      },
+      {
+        "id": "D",
+        "name": "evidence",
+        "status": "pass",
+        "evidence": "pages=8 locators=9 resolved=9 dangling=0 pages_without_evidence=0 resolver=evidence.py",
+        "details": {
+          "pages_checked": 8,
+          "locators_total": 9,
+          "locators_resolved": 9,
+          "dangling": [],
+          "pages_without_evidence": [],
+          "paper_pages": 4,
+          "resolver": "evidence.py",
+          "resolver_reason": null,
+          "engine_error": null,
+          "engine_dangling_violations": 0,
+          "resolver_divergence": []
+        },
+        "elapsed_ms": 0.3
+      },
+      {
+        "id": "E",
+        "name": "fidelity",
+        "status": "pass",
+        "evidence": "pages=8 numeric_tokens=33 number_violations=0 quote_violations=0 resolver=evidence.py",
+        "details": {
+          "pages_checked": 8,
+          "numeric_tokens": 33,
+          "number_violations": [],
+          "quote_violations": [],
+          "violation_counts": {
+            "numbers": 0,
+            "quotes": 0
+          },
+          "resolver": "evidence.py",
+          "resolver_reason": null,
+          "engine_errors": []
+        },
+        "elapsed_ms": 13.6
+      },
+      {
+        "id": "F",
+        "name": "no-fabrication",
+        "status": "pass",
+        "evidence": "pages=8 cited_labels=9 absent_labels=0 schematic_as_data=0 engine_violations=0 resolver=evidence.py",
+        "details": {
+          "pages_checked": 8,
+          "cited_labels": 9,
+          "absent_labels": [],
+          "schematic_as_data": [],
+          "resolver": "evidence.py",
+          "resolver_reason": null,
+          "engine_no_fabrication_violations": 0,
+          "engine_error": null,
+          "supplementary_rule": "schematic_as_data (documented wrapper over evidence.numeric_tokens)"
+        },
+        "elapsed_ms": 4.7
+      },
+      {
+        "id": "G",
+        "name": "template",
+        "status": "pass",
+        "evidence": "slides=8 deck_opened=True slides_in_deck=8 template_layouts=11 used_template=8 pct=1.000 overrides=0 overflow=0 slide_size_match=True",
+        "details": {
+          "deck": "<scratch>\\o\\deck.pptx",
+          "opened_in_python_pptx": true,
+          "open_reason": null,
+          "slides_in_report": 8,
+          "slides_in_deck": 8,
+          "layout_names_in_deck": {
+            "1": "Title and Content",
+            "2": "Title and Content",
+            "3": "Title and Content",
+            "4": "Title and Content",
+            "5": "Section Header",
+            "6": "Title and Content",
+            "7": "Section Header",
+            "8": "Title and Content"
+          },
+          "template_rel": "template.pptx",
+          "template_layouts": [
+            "Blank",
+            "Comparison",
+            "Content with Caption",
+            "Picture with Caption",
+            "Section Header",
+            "Title Only",
+            "Title Slide",
+            "Title and Content",
+            "Title and Vertical Text",
+            "Two Content",
+            "Vertical Title and Text"
+          ],
+          "template_reason": null,
+          "slides_using_template_layout": 8,
+          "pct_template_layout": 1.0,
+          "theme_overrides": 0,
+          "theme_overrides_listed": null,
+          "overflow_slides": [],
+          "template_identity": {
+            "deck_slide_size_emu": [
+              9144000,
+              6858000
+            ],
+            "template_slide_size_emu": [
+              9144000,
+              6858000
+            ],
+            "template_path": "<scratch>\\input\\template.pptx",
+            "slide_size_match": true,
+            "deck_theme_fonts": {
+              "major": "Calibri",
+              "minor": "Calibri"
+            },
+            "template_theme_fonts": {
+              "major": "Calibri",
+              "minor": "Calibri"
+            },
+            "theme_fonts_match": true
+          },
+          "body_less_layouts": [],
+          "unmeasured_overflow_slides": []
+        },
+        "elapsed_ms": 3233.6
+      },
+      {
+        "id": "H",
+        "name": "notes",
+        "status": "pass",
+        "evidence": "content_pages=7 notes_empty=0 notes_short_40=0 notes_long_800=0 overlap_gt_0.55=0 max_overlap=0.3968",
+        "details": {
+          "content_pages": 7,
+          "notes_empty": [],
+          "notes_short": [],
+          "notes_long": [],
+          "overlap_violations": [],
+          "overlaps": [
+            {
+              "page": 2,
+              "overlap": 0.3729
+            },
+            {
+              "page": 3,
+              "overlap": 0.2222
+            },
+            {
+              "page": 4,
+              "overlap": 0.2464
+            },
+            {
+              "page": 5,
+              "overlap": 0.3968
+            },
+            {
+              "page": 6,
+              "overlap": 0.2041
+            },
+            {
+              "page": 7,
+              "overlap": 0.3654
+            },
+            {
+              "page": 8,
+              "overlap": 0.1522
+            }
+          ],
+          "limits": {
+            "min": 40,
+            "max": 800,
+            "overlap_max": 0.55
+          }
+        },
+        "elapsed_ms": 2.5
+      },
+      {
+        "id": "I",
+        "name": "render",
+        "status": "warn",
+        "evidence": "pdf_files=1 pdf_pages_actual=8 pdf_pages_claimed=8 slides=8 pngs_claimed=8 pngs_present=8 method=internal-layout faithful=False fonts_missing=0model render (internal-layout), not a PowerPoint render; faithful=false",
+        "details": {
+          "pdf_path": "<scratch>\\o\\deck.pdf",
+          "pdf_pages_reread": 8,
+          "pdf_pages_claimed": 8,
+          "pdf_reason": null,
+          "slides": 8,
+          "pngs_claimed": 8,
+          "pngs_present": 8,
+          "method": "internal-layout",
+          "faithful_pptx_render": false,
+          "fonts_missing": []
+        },
+        "elapsed_ms": 2190.6
+      },
+      {
+        "id": "J",
+        "name": "reproducibility",
+        "status": "warn",
+        "evidence": "change_record=1 outline_sha256=7bfae594c2ed source_inventory_sha256=1bb42923f77d archive_canonical=4b718f149be0 baseline=absent ; first observed run: baseline recorded, NO second run to compare (identity unproven)",
+        "details": {
+          "change_record_entries": 1,
+          "outline_sha256": "7bfae594c2edb70c3f80999313ff5212a2a301d0b44ce598acd03b0c9d816bee",
+          "source_inventory_sha256": "1bb42923f77d4789c888b46863e34670ed9f9aa1b33fc8c888b50943d844d088",
+          "archive_path": "<scratch>\\o\\deck.pptx",
+          "archive_canonical_sha256": "4b718f149be00928c9fa8caaba594e7186ba202a44b113983fc969a819d7c07d",
+          "archive_note": "72 members, 66125 bytes",
+          "baseline_schema": 2,
+          "baseline_stale_reason": null,
+          "archive_compare_method": "member names + per-member sha256, sorted, timestamps stripped; raw ZIP bytes are not compared because python-pptx stamps wall-clock time into local headers (§6 J r4)",
+          "baseline_path": "<scratch>\\w\\verify\\repro\\outline_baseline.json",
+          "baseline_error": "missing:<scratch>\\w\\verify\\repro\\outline_baseline.json",
+          "gate_summary": [
+            [
+              "B",
+              "pass"
+            ],
+            [
+              "C",
+              "pass"
+            ],
+            [
+              "D",
+              "pass"
+            ],
+            [
+              "E",
+              "pass"
+            ],
+            [
+              "F",
+              "pass"
+            ],
+            [
+              "G",
+              "pass"
+            ],
+            [
+              "H",
+              "pass"
+            ],
+            [
+              "I",
+              "warn"
+            ]
+          ],
+          "gate_summary_note": "gates B..I compared; A and J excluded as self-referential",
+          "uncertainty_entries": 4,
+          "baseline_written": true
+        },
+        "elapsed_ms": 48.3
+      }
+    ],
+    "steps": [
+      {
+        "step": "ingest",
+        "exit": 1,
+        "skipped": null
+      },
+      {
+        "step": "outline",
+        "exit": 1,
+        "skipped": null
+      },
+      {
+        "step": "notes",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "deck",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "render",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "result",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "validate",
+        "exit": 1,
+        "skipped": null
+      }
+    ],
+    "render": {
+      "method": "internal-layout",
+      "faithful_pptx_render": false
+    },
+    "notes": {
+      "ok": true,
+      "limits": {
+        "min": 40,
+        "max": 800,
+        "overlap_max": 0.55
+      },
+      "overlap_metric": "|tokens(notes) & tokens(claim+bullets)| / |tokens(notes)| (same function as validate.py token_overlap)",
+      "pages_total": 8,
+      "content_pages": 7,
+      "pages_missing": 0,
+      "pages_missing_before": 0,
+      "pages_short": [],
+      "pages_long": [],
+      "overlap_violations": [],
+      "overlap_max": 0.3968,
+      "overlap_mean": 0.28,
+      "worst_offenders": [
+        {
+          "page": 5,
+          "overlap": 0.3968,
+          "chars": 366,
+          "source": "original"
+        },
+        {
+          "page": 2,
+          "overlap": 0.3729,
+          "chars": 326,
+          "source": "original"
+        },
+        {
+          "page": 7,
+          "overlap": 0.3654,
+          "chars": 316,
+          "source": "original"
+        },
+        {
+          "page": 4,
+          "overlap": 0.2464,
+          "chars": 353,
+          "source": "original"
+        },
+        {
+          "page": 3,
+          "overlap": 0.2222,
+          "chars": 302,
+          "source": "original"
+        }
+      ],
+      "pages": [
+        {
+          "index": 1,
+          "role": "title",
+          "present": true,
+          "chars": 376,
+          "in_range": true,
+          "overlap": 0.1667,
+          "notes_tokens": 66,
+          "body_tokens": 23,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 2,
+          "role": "problem",
+          "present": true,
+          "chars": 326,
+          "in_range": true,
+          "overlap": 0.3729,
+          "notes_tokens": 59,
+          "body_tokens": 47,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 3,
+          "role": "method",
+          "present": true,
+          "chars": 302,
+          "in_range": true,
+          "overlap": 0.2222,
+          "notes_tokens": 54,
+          "body_tokens": 64,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 4,
+          "role": "evidence",
+          "present": true,
+          "chars": 353,
+          "in_range": true,
+          "overlap": 0.2464,
+          "notes_tokens": 69,
+          "body_tokens": 58,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 5,
+          "role": "evidence",
+          "present": true,
+          "chars": 366,
+          "in_range": true,
+          "overlap": 0.3968,
+          "notes_tokens": 63,
+          "body_tokens": 62,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 6,
+          "role": "evidence",
+          "present": true,
+          "chars": 310,
+          "in_range": true,
+          "overlap": 0.2041,
+          "notes_tokens": 49,
+          "body_tokens": 52,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 7,
+          "role": "conclusion",
+          "present": true,
+          "chars": 316,
+          "in_range": true,
+          "overlap": 0.3654,
+          "notes_tokens": 52,
+          "body_tokens": 32,
+          "source": "original",
+          "ok": true
+        },
+        {
+          "index": 8,
+          "role": "limitation",
+          "present": true,
+          "chars": 261,
+          "in_range": true,
+          "overlap": 0.1522,
+          "notes_tokens": 46,
+          "body_tokens": 42,
+          "source": "original",
+          "ok": true
+        }
+      ],
+      "notes_file": "<scratch>\\w\\notes.json",
+      "outline": "<scratch>\\w\\outline.json",
+      "repaired": [],
+      "backup": null,
+      "mode": "check"
+    }
+  },
+  "run": {
+    "at": "2026-11-23T05:26:22+00:00",
+    "input": "<scratch>\\input",
+    "work": "<scratch>/w",
+    "out": "<scratch>/o",
+    "steps": [
+      {
+        "step": "ingest",
+        "exit": 1,
+        "skipped": null
+      },
+      {
+        "step": "outline",
+        "exit": 1,
+        "skipped": null
+      },
+      {
+        "step": "notes",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "deck",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "render",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "result",
+        "exit": 0,
+        "skipped": null
+      },
+      {
+        "step": "validate",
+        "exit": 1,
+        "skipped": null
+      }
+    ]
+  }
+}

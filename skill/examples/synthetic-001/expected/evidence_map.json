@@ -1,0 +1,232 @@
+{
+ "generated_from": {
+  "work": "<scratch>\\w",
+  "out": "<scratch>\\o"
+ },
+ "pages": [
+  {
+   "index": 1,
+   "role": "title",
+   "claim": "Visible-light photocatalysis with Ag-modified TiO2",
+   "bullet_count": 2,
+   "locators": [],
+   "visual": {
+    "asset": "none",
+    "mode": "figure",
+    "alt_text": ""
+   },
+   "notes_chars": 376
+  },
+  {
+   "index": 2,
+   "role": "problem",
+   "claim": "TiO2 absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV",
+   "bullet_count": 3,
+   "locators": [
+    {
+     "locator": "Section 1",
+     "kind": "section",
+     "resolved": "section",
+     "resolved_id": "S2",
+     "resolved_label": "1. Introduction",
+     "resolved_page": 2,
+     "quote": "absorbs only 4-5 % of the solar spectrum because its band gap is 3.18 eV",
+     "quote_verbatim_in_span": true,
+     "span_chars": 955,
+     "reason_if_dangling": null
+    }
+   ],
+   "visual": {
+    "asset": "none",
+    "mode": "figure",
+    "alt_text": ""
+   },
+   "notes_chars": 326
+  },
+  {
+   "index": 3,
+   "role": "method",
+   "claim": "Silver was photodeposited on anatase at nominal loadings up to 5.0 wt%",
+   "bullet_count": 4,
+   "locators": [
+    {
+     "locator": "Section 2",
+     "kind": "section",
+     "resolved": "section",
+     "resolved_id": "S3",
+     "resolved_label": "2. Materials and methods",
+     "resolved_page": 2,
+     "quote": "the nominal loadings were 0.5, 1.0, 2.0 and 5.0 wt% Ag",
+     "quote_verbatim_in_span": true,
+     "span_chars": 1111,
+     "reason_if_dangling": null
+    }
+   ],
+   "visual": {
+    "asset": "none",
+    "mode": "figure",
+    "alt_text": ""
+   },
+   "notes_chars": 302
+  },
+  {
+   "index": 4,
+   "role": "evidence",
+   "claim": "Ag/TiO2 (2.0 wt%) removes 92.4 % of the dye in 60 min, against 41.7 % for bare TiO2",
+   "bullet_count": 3,
+   "locators": [
+    {
+     "locator": "Figure 1",
+     "kind": "figure",
+     "resolved": "figure",
+     "resolved_id": "F1",
+     "resolved_label": "Figure 1",
+     "resolved_page": 3,
+     "quote": "Normalised concentration C/C0 against irradiation time for bare TiO2 (thin line, k_app = 0.0091 min-1) and 2.0 wt% Ag/TiO2 (thick line, k_app = 0.0432 min-1)",
+     "quote_verbatim_in_span": true,
+     "span_chars": 409,
+     "reason_if_dangling": null
+    },
+    {
+     "locator": "Section 3",
+     "kind": "section",
+     "resolved": "section",
+     "resolved_id": "S4",
+     "resolved_label": "3. Results",
+     "resolved_page": 3,
+     "quote": "Bare TiO2 removed 41.7 % of the dye after 60 min. The 2.0 wt% sample removed 92.4 % in the same time",
+     "quote_verbatim_in_span": true,
+     "span_chars": 1501,
+     "reason_if_dangling": null
+    }
+   ],
+   "visual": {
+    "asset": "<scratch>/w/assets/fig-F1.png",
+    "mode": "figure",
+    "alt_text": ""
+   },
+   "notes_chars": 353
+  },
+  {
+   "index": 5,
+   "role": "evidence",
+   "claim": "The rate constant rises from 0.0091 to 0.0432 at 2.0 wt% Ag and then falls",
+   "bullet_count": 3,
+   "locators": [
+    {
+     "locator": "Table 1",
+     "kind": "table",
+     "resolved": "table",
+     "resolved_id": "T1",
+     "resolved_label": "Table 1",
+     "resolved_page": 3,
+     "quote": "Ag/TiO2 (2.0 wt%) 2.0 58.7 2.94 0.0432 92.4",
+     "quote_verbatim_in_span": true,
+     "span_chars": 657,
+     "reason_if_dangling": null
+    },
+    {
+     "locator": "Section 3",
+     "kind": "section",
+     "resolved": "section",
+     "resolved_id": "S4",
+     "resolved_label": "3. Results",
+     "resolved_page": 3,
+     "quote": "Table 1 collects the fitted rate constants together with the textural and optical data",
+     "quote_verbatim_in_span": true,
+     "span_chars": 1501,
+     "reason_if_dangling": null
+    }
+   ],
+   "visual": {
+    "asset": "none",
+    "mode": "table",
+    "alt_text": ""
+   },
+   "notes_chars": 366
+  },
+  {
+   "index": 6,
+   "role": "evidence",
+   "claim": "The reused 2.0 wt% catalyst still removes 88.6 % of the dye after five cycles",
+   "bullet_count": 3,
+   "locators": [
+    {
+     "locator": "Section 4",
+     "kind": "section",
+     "resolved": "section",
+     "resolved_id": "S5",
+     "resolved_label": "4. Discussion and conclusion",
+     "resolved_page": 4,
+     "quote": "the reused 2.0 wt% catalyst still removed 88.6 % after five cycles",
+     "quote_verbatim_in_span": true,
+     "span_chars": 775,
+     "reason_if_dangling": null
+    }
+   ],
+   "visual": {
+    "asset": "none",
+    "mode": "figure",
+    "alt_text": ""
+   },
+   "notes_chars": 310
+  },
+  {
+   "index": 7,
+   "role": "conclusion",
+   "claim": "For this probe molecule and this route, 2.0 wt% silver is the optimum",
+   "bullet_count": 2,
+   "locators": [
+    {
+     "locator": "Section 4",
+     "kind": "section",
+     "resolved": "section",
+     "resolved_id": "S5",
+     "resolved_label": "4. Discussion and conclusion",
+     "resolved_page": 4,
+     "quote": "for this probe molecule and this preparation route, 2.0 wt% silver is the optimum",
+     "quote_verbatim_in_span": true,
+     "span_chars": 775,
+     "reason_if_dangling": null
+    }
+   ],
+   "visual": {
+    "asset": "none",
+    "mode": "figure",
+    "alt_text": ""
+   },
+   "notes_chars": 316
+  },
+  {
+   "index": 8,
+   "role": "limitation",
+   "claim": "One probe molecule in deionised water, and only five reuse cycles",
+   "bullet_count": 3,
+   "locators": [
+    {
+     "locator": "Section 5",
+     "kind": "section",
+     "resolved": "section",
+     "resolved_id": "S6",
+     "resolved_label": "5. Limitations",
+     "resolved_page": 4,
+     "quote": "Only one probe molecule (methylene blue) was tested, and only in deionised water",
+     "quote_verbatim_in_span": true,
+     "span_chars": 398,
+     "reason_if_dangling": null
+    }
+   ],
+   "visual": {
+    "asset": "none",
+    "mode": "figure",
+    "alt_text": ""
+   },
+   "notes_chars": 261
+  }
+ ],
+ "summary": {
+  "pages": 8,
+  "locators": 9,
+  "dangling": 0
+ }
+}

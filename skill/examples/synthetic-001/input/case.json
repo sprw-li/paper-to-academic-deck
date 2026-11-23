@@ -1,0 +1,42 @@
+{
+  "_label": "SYNTHETIC EXAMPLE - NOT AN OFFICIAL CASE",
+  "_note": "This case was invented for this Skill's own example. It is not one of the organizer's three fixed cases and must never be cited as one.",
+  "case_id": "synthetic-001",
+  "synthetic": true,
+  "task": "Turn the supplied paper (paper.pdf) into a 6-8 page academic presentation using the supplied template (template.pptx). Keep the paper's own argument, cite a figure, table, section or page for every page, and write speaker notes that add to the slide instead of repeating it.",
+  "topic": "Visible-light photocatalytic degradation of methylene blue over Ag-modified TiO2",
+  "audience": "undergraduate chemistry seminar",
+  "duration_min": 10,
+  "slide_count_min": 5,
+  "slide_count_max": 8,
+  "language": "en",
+  "paper_rel": "paper.pdf",
+  "template_rel": "template.pptx",
+  "requirements": [
+    "one claim per page, at most 6 bullets, at most 90 characters per bullet",
+    "every page cites a real figure, table, section or page of paper.pdf",
+    "numbers and units must be copied exactly as the paper writes them",
+    "do not present a schematic as measured data",
+    "notes 40-800 characters, not a restatement of the slide"
+  ],
+  "output_contract": {
+    "case_id": "",
+    "deck_pptx_path": "",
+    "render_pdf_path": "",
+    "preview_png_files": [],
+    "outline_structure": {},
+    "evidence_mapping": "",
+    "speaker_notes_text": "",
+    "run_status": "",
+    "slide_count": 0,
+    "known_uncertainties": [],
+    "change_log": "",
+    "title": "",
+    "language_code": "",
+    "sources_used": [],
+    "summary_answer": "",
+    "font_template_version": {},
+    "audit_gates": {},
+    "extra_field": ""
+  }
+}

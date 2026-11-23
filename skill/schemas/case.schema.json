@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "paper-to-academic-deck/case.schema.json",
+  "title": "Case input (case.json) for paper-to-academic-deck",
+  "description": "The per-case input the evaluator supplies at /input/case.json. Only case_id is guaranteed; every other field may be absent and is then recorded as null and listed in work/constraints.json unknowns rather than guessed. output_contract is a template dict of EMPTY values whose key names are not knowable in advance (CONTRACT.md 2.7 / 7).",
+  "type": "object",
+  "required": ["case_id"],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier that must be echoed into out/result.json."
+    },
+    "task": {"type": "string", "description": "Free-text statement of what the case asks for."},
+    "audience": {"type": ["string", "null"]},
+    "duration_min": {"type": ["number", "null"], "minimum": 0},
+    "slide_count_min": {"type": ["integer", "null"], "minimum": 0},
+    "slide_count_max": {"type": ["integer", "null"], "minimum": 1},
+    "language": {"type": ["string", "null"]},
+    "paper_rel": {
+      "type": ["string", "null"],
+      "description": "Optional explicit relative path to the paper; otherwise it is discovered by content."
+    },
+    "template_rel": {
+      "type": ["string", "null"],
+      "description": "Optional explicit relative path to the .pptx/.potx template."
+    },
+    "output_contract": {
+      "type": "object",
+      "description": "Template dict of empty values. Every key must come back filled, or be disclosed in result.output_contract_unmapped (as an object {key, reason, filled_with}) - never left null and never fabricated.",
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "string", "maxLength": 0},
+          {"type": "array", "maxItems": 0},
+          {"type": "object", "maxProperties": 0},
+          {"type": "number"},
+          {"type": "boolean"},
+          {"type": "null"}
+        ]
+      }
+    }
+  }
+}
