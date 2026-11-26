@@ -135,7 +135,16 @@ def _trim(text, limit):
     space = cut.rfind(" ")
     if space >= max(8, int(limit * 0.5)):
         cut = cut[:space]
-    return cut.strip(" ,;:.·-–—")
+    cut = cut.strip(" ,;:.·-–—")
+    # Never end a trimmed string on a bare number: cutting "… 41.2 % …" down to "… 41.2" leaves a
+    # page token whose unit is missing, which gate E correctly reports as a unit violation
+    # (observed on a CJK case: 41.2 / 2.0 / 0.05 were each separated from their mg/L or %).
+    # Backing off one more word keeps the number with its unit and stays inside the length cap.
+    if cut and re.search(r"\d$", cut):
+        sp = cut.rfind(" ")
+        if sp > 0:
+            cut = cut[:sp].strip(" ,;:.·-–—")
+    return cut
 
 
 _SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\[])")

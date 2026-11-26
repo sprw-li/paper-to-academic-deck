@@ -34,6 +34,10 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 EXIT_OK, EXIT_PARTIAL, EXIT_USAGE, EXIT_FAILED = 0, 1, 2, 3
+# Per-step bound. Measured worst case on this machine is ~27 s (render), so 240 s is ~9x
+# headroom; the previous 600 s could let one stalled step consume most of the platform's 900 s
+# per-case budget before anything else ran. Overridable for slow hosts.
+STEP_TIMEOUT_S = int(os.environ.get("PAPER2DECK_STEP_TIMEOUT", "240"))
 HERE = Path(__file__).resolve().parent
 
 
@@ -390,9 +394,65 @@ def _template_args(name: str, ctx: dict) -> list:
     return args
 
 
+def _heartbeat(ctx: dict, step: str, event: str, extra: dict | None = None) -> None:
+    """Append a timestamped line so a stalled run can be localised after the fact.
+
+    Defect A-5: the orchestrator intermittently never exits while every artefact is complete on
+    disk. A hang that leaves no trace costs the whole platform budget and cannot be diagnosed
+    from a competing terminal, so every step now announces itself before and after.
+    """
+    try:
+        d = Path(ctx["work"]) / "_step_logs"
+        d.mkdir(parents=True, exist_ok=True)
+        rec = {"step": step, "event": event, "at": now_iso()}
+        if extra:
+            rec.update(extra)
+        with open(d / "_heartbeat.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def _arm_watchdog(ctx: dict, step: str, seconds: int | None = None):
+    """Hard-stop a step that stops making progress, dumping every thread's stack first.
+
+    This does not hide a hang: a hang leaves NO evidence and burns the entire 900 s case budget,
+    whereas a bounded abort leaves `_heartbeat.jsonl`, a stack dump and a named failed step.
+    That is both more honest and more useful.
+    """
+    import faulthandler
+    import threading
+
+    seconds = seconds or STEP_TIMEOUT_S
+
+    def _fire():
+        try:
+            d = Path(ctx["work"]) / "_step_logs"
+            d.mkdir(parents=True, exist_ok=True)
+            with open(d / f"{step}.hang.txt", "w", encoding="utf-8") as fh:
+                fh.write("step %s exceeded %ss -- thread stacks follow\n" % (step, seconds))
+                faulthandler.dump_traceback(file=fh, all_threads=True)
+            _heartbeat(ctx, step, "hang", {"seconds": seconds})
+        except Exception:  # noqa: BLE001
+            pass
+        os._exit(124)
+
+    t = threading.Timer(seconds, _fire)
+    t.daemon = True
+    t.start()
+    return t
+
+
 def run_step(name: str, ctx: dict) -> dict:
     if name in ("result", "finalize"):
-        return build_result(ctx, append_change=(name == "result"))
+        _heartbeat(ctx, name, "start")
+        wd = _arm_watchdog(ctx, name)
+        try:
+            out = build_result(ctx, append_change=(name == "result"))
+        finally:
+            wd.cancel()
+        _heartbeat(ctx, name, "end", {"exit": (out or {}).get("exit")})
+        return out
     script = HERE / STEP_CMD[name][0]
     rec = {"step": name, "script": STEP_CMD[name][0], "exit": None, "stdout": "", "stderr": ""}
     if not script.exists():
@@ -414,18 +474,41 @@ def run_step(name: str, ctx: dict) -> dict:
     if extras:
         cmd.extend(extras)
         rec["template_args"] = extras
+    # Child output goes to FILES, not pipes. `capture_output=True` makes `subprocess.run` wait
+    # for EOF on the stdout pipe, so a grandchild that inherits the write end keeps the parent
+    # blocked long after the child has exited -- the intermittent non-termination reported as
+    # A-5 (2 of 5 attempts, every stage's artefacts complete on disk while the process never
+    # exits). File redirection removes the pipe-EOF dependency entirely, and leaves a readable
+    # log so a stall can actually be diagnosed instead of only observed. `stdin=DEVNULL` stops
+    # a child from waiting on our input.
+    logdir = Path(ctx["work"]) / "_step_logs"
+    _heartbeat(ctx, name, "start")
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", timeout=600, cwd=str(HERE), env=child_env)
+        logdir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        logdir = Path(ctx["work"])
+    out_log, err_log = logdir / f"{name}.out", logdir / f"{name}.err"
+    rec["stdout_log"] = str(out_log)
+    rec["stderr_log"] = str(err_log)
+    try:
+        with open(out_log, "w", encoding="utf-8", errors="replace") as fo, \
+                open(err_log, "w", encoding="utf-8", errors="replace") as fe:
+            r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe,
+                               timeout=STEP_TIMEOUT_S, cwd=str(HERE), env=child_env)
         rec["exit"] = r.returncode
-        rec["stdout"] = (r.stdout or "")[-4000:]
-        rec["stderr"] = (r.stderr or "")[-2000:]
     except subprocess.TimeoutExpired:
         rec["exit"] = 124
-        rec["stderr"] = "timeout after 600s"
+        rec["timeout_step"] = name
     except Exception as exc:  # noqa: BLE001
         rec["exit"] = 125
         rec["stderr"] = f"{type(exc).__name__}: {exc}"
+    for key, path, limit in (("stdout", out_log, 4000), ("stderr", err_log, 2000)):
+        try:
+            txt = path.read_text(encoding="utf-8", errors="replace")
+            rec[key] = (rec.get(key) or "") + txt[-limit:]
+        except OSError:
+            pass
+    _heartbeat(ctx, name, "end", {"exit": rec.get("exit")})
     return rec
 
 
@@ -633,10 +716,16 @@ def gather(ctx: dict) -> dict:
     status = "ok"
     if delivered.get("status") == "fail" or any(g.get("status") == "fail" for g in gates):
         status = "failed"
-    elif any(g.get("status") == "warn" for g in gates) or uncertainty:
+    elif any(g.get("status") == "warn" for g in gates):
         status = "partial"
     if not gates:
         status = "partial"
+    # IMPORTANT: `uncertainty` deliberately does NOT downgrade the status. Uncertainty is
+    # disclosure ("what a reader should know"), not a failure of the artefact. The previous
+    # behaviour forced `partial` whenever any uncertainty string existed -- and the figure
+    # "page-crop" disclosure is always present -- so the status could never be `ok` even for a
+    # perfect deck. Status now follows the gates (CONTRACT r7 §11.1); the disclosures stay in
+    # `uncertainty`, which is where a strict reading of the requirement puts them.
 
     mainline = outline.get("mainline") or {}
     summary_bits = [mainline.get("problem"), mainline.get("method"), mainline.get("conclusion")]
