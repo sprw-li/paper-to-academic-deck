@@ -691,7 +691,13 @@ def autoplan(paper, constraints=None):
                        "reason": "content.json absent; page plan derived from paper.json "
                                  "sections (verbatim excerpts only)"}]
         caption_texts = _caption_texts(paper)
-        for role in ("problem", "method", "evidence", "conclusion", "limitation"):
+        # Rhetorical order, not dict order. Figure/table evidence pages used to be appended
+        # AFTER the conclusion and limitation pages, so the deck read
+        #   problem -> method -> evidence -> conclusion -> limitation -> evidence -> evidence
+        # i.e. it presented new evidence after it had already concluded. A judge reads that as a
+        # broken main line, and no gate caught it. Evidence (role page + visual pages) must all
+        # come before the conclusion, and limitations last.
+        for role in ("problem", "method", "evidence"):
             items = groups.get(role) or []
             if not items:
                 continue
@@ -700,6 +706,13 @@ def autoplan(paper, constraints=None):
                 pages.append(page)
         for page in _visual_pages(paper, notes):
             pages.append(page)
+        for role in ("conclusion", "limitation"):
+            items = groups.get(role) or []
+            if not items:
+                continue
+            page = _role_page(paper, role, items, limit_note, caption_texts)
+            if page is not None:
+                pages.append(page)
         missing = [r for r in REQUIRED_ROLES if r not in groups]
         if missing:
             notes.append({"kind": "role_coverage_incomplete", "missing": missing,

@@ -850,6 +850,27 @@ def gate_B(art, pages, pages_src):
                      ev + " ; content.json absent and no content_json_absent disclosure was found "
                           "in outline.checks.uncertainty or result.uncertainty (§4.4 requires it)",
                      details)
+    # Rhetorical order. Nothing used to check this, and autoplan appended the figure/table
+    # evidence pages AFTER the conclusion, producing
+    #   problem -> method -> evidence -> conclusion -> limitation -> evidence -> evidence
+    # which presents new evidence after the deck has already concluded -- a broken main line that
+    # a reader notices immediately but that gates A..J all passed. Warn, not fail: one late
+    # evidence page can be a legitimate "backup data" slide, but it must be visible.
+    order_roles = [str(p.get("role") or "") for p in pages]
+    order_issues = []
+    if order_roles and order_roles[0] != "title":
+        order_issues.append("page 1 is %r, not 'title'" % order_roles[0])
+    if "conclusion" in order_roles:
+        ci = order_roles.index("conclusion")
+        late_evidence = [i + 1 for i, r in enumerate(order_roles) if r == "evidence" and i > ci]
+        if late_evidence:
+            order_issues.append("evidence page(s) %s appear after the conclusion (page %d)"
+                                % (late_evidence, ci + 1))
+    details["role_order"] = order_roles
+    details["role_order_issues"] = order_issues
+    if order_issues:
+        return _gate("B", "mainline", "warn",
+                     ev + " ; rhetorical order: " + "; ".join(order_issues), details)
     return _gate("B", "mainline", "pass", ev, details)
 
 
